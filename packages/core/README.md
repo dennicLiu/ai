@@ -1,3 +1,34 @@
+## CodeRenderer (Vue 3)
+
+Render server-provided HTML that contains `<pre><code class="language-xxx">` blocks with syntax highlighting, line numbers, a language badge and a copy button.
+
+### Install
+
+```bash
+npm i highlight.js
+```
+
+### Use
+
+```vue
+<template>
+  <CodeRenderer :content="htmlFromServer" />
+  <!-- `htmlFromServer` can be your example snippet with <pre><code class="language-python">... -->
+</template>
+
+<script setup lang="ts">
+import CodeRenderer from './src/components/CodeRenderer.vue'
+const htmlFromServer = `<pre><code class="language-python">print('hello')</code></pre>`
+</script>
+```
+
+Props:
+
+- `content` string: raw HTML to render.
+- `showLineNumbers` boolean (default `true`).
+
+The component auto-detects the language from the `language-xxx` class, applies a dark theme, adds a Copy button and line numbers.
+
 # Vercel AI SDK
 
 The Vercel AI SDK is **a library for building AI-powered streaming text and chat UIs**.
