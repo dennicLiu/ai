@@ -1,7 +1,21 @@
 <script setup lang="ts">
 import { useChat } from './use-chat';
+import { ChatMessageContent } from './components'
 
 const { messages, append, data, error, isLoading } = useChat();
+
+// Optional demo imports for highlight.js and katex if user app provides them.
+// This component will work even if they are not provided, falling back gracefully.
+let hljs: any
+let katex: any
+try {
+  // @ts-ignore - optional runtime import in examples
+  hljs = (await import('highlight.js')).default
+} catch {}
+try {
+  // @ts-ignore - optional runtime import in examples
+  katex = (await import('katex')).default
+} catch {}
 </script>
 
 <template>
@@ -15,7 +29,12 @@ const { messages, append, data, error, isLoading } = useChat();
       :data-testid="`message-${idx}`"
     >
       {{ m.role === 'user' ? 'User: ' : 'AI: ' }}
-      {{ m.content }}
+      <template v-if="m.role === 'assistant'">
+        <ChatMessageContent :html="m.content as any" :hljs="hljs" :katex="katex" />
+      </template>
+      <template v-else>
+        {{ m.content }}
+      </template>
     </div>
 
     <button

@@ -88,3 +88,37 @@ This library is created by [Vercel](https://vercel.com) and [Next.js](https://ne
 - Justin Ridgewell ([@jridgewell](https://github.com/jridgewell)) - [Vercel](https://vercel.com)
 
 [Contributors](https://github.com/vercel/ai/graphs/contributors)
+
+## Vue message content enhancers (math/code/table)
+
+- `v-message-enhance`: one-stop directive to process KaTeX, highlight.js, and table cleanup on HTML content.
+- `v-math-render`, `v-code-enhance`, `v-table-enhance`: granular directives.
+- `ChatMessageContent`: render-function component that applies `v-message-enhance` to a provided HTML string.
+
+Example:
+
+```ts
+import { createApp } from 'vue'
+import App from './App.vue'
+import { createAiVuePlugin } from 'ai/vue'
+
+const app = createApp(App)
+app.use(createAiVuePlugin()) // registers directives globally
+app.mount('#app')
+```
+
+```vue
+<template>
+  <div v-message-enhance="{ hljs, katex }">
+    <div v-html="html" />
+  </div>
+</template>
+```
+
+```ts
+import { ChatMessageContent } from 'ai/vue'
+```
+
+Notes:
+- highlight.js and KaTeX are optional peer libs; pass them when available. The directive no-ops if not passed.
+- The enhancers do not mutate behavior compared to the previous inline logic; they only modularize it for future extension.
