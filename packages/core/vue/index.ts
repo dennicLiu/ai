@@ -1,2 +1,11 @@
 export * from './use-chat';
 export * from './use-completion';
+export * from './enhancers/math';
+export * from './enhancers/code';
+export * from './enhancers/table';
+export * from './directives/math-render';
+export * from './directives/code-enhance';
+export * from './directives/table-enhance';
+export * from './directives/message-enhance';
+export * from './components';
+export { default as createAiVuePlugin } from './plugin';
